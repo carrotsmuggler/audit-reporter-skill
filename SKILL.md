@@ -121,6 +121,12 @@ For a worked example of the expected output format, see `examples/contract-descr
 
 Save all descriptions to `<output-dir>/contract-descriptions.md`.
 
+Plaintext output rule for description mode:
+- The generated `contract-descriptions.md` must be plain text only.
+- Do not use markdown headings, bold, italics, inline code, backticks, or fenced code blocks.
+- Do not wrap function names, contract names, library names, variables, or paths in backticks.
+- If a short snippet is necessary in an appendix, include it as raw indented text only (no ``` fences and no language tags such as `solidity`).
+
 ---
 
 ## Step 2: Discovery Mode
@@ -195,6 +201,10 @@ Use the report template passed in from the main agent. Write ONE report per issu
 
 **Additional rules:**
 - No line numbers anywhere.
+- Output must be plain text only unless a different format is explicitly requested by the user.
+- In issue reports, markdown is allowed only for code snippets.
+- Outside code snippets, do not use markdown in issue reports: no markdown headings, no bold/italic markers, no bullet lists, and no inline backticks.
+- When showing relevant code, use fenced code blocks. Use ```solidity for Solidity snippets when applicable.
 - No filler labels or transition crutches — never write "The walkthrough:", "The exploit path:", "In detail:", "Concretely:", "Specifically:", or similar. Just write the content.
 - Use plain technical language. Avoid dramatic, promotional, ornamental, or theatrical wording.
 - Prefer short, direct sentences and concise phrasing over style.

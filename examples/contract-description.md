@@ -1,33 +1,29 @@
-# Example: Contract Description
+Example: Contract Description
 
-This shows the expected output format for description mode.
+This shows the expected plain-text output format for description mode.
 
----
+File: src/LendingBroker.sol
 
-#### LendingBroker
+Contract: LendingBroker
 
-The LendingBroker contract is the main contract in the protocol that handles loans. There are 2 types of loans: dynamic loans with variable interest rates, and fixed-rate loans with fixed rates and durations.
+Summary:
+The LendingBroker contract is the main contract in the protocol that handles loans. There are two loan types: dynamic loans with variable rates and fixed-rate loans with fixed rates and durations.
 
-The contract interacts with an exclusive Moolah vault where only the broker can borrow and repay. This vault has 0 interest rates; actual interest calculations are handled by the LendingBroker instead.
+The contract interacts with an exclusive Moolah vault where only the broker can borrow and repay. The vault itself runs at zero interest, and LendingBroker performs the actual interest accounting.
 
-When a user borrows, the contract borrows from the vault on the user's behalf, requiring the user to whitelist the broker on Moolah. During repayments, interest is deducted and retained by the broker; the principal is repaid to the vault under the user's account. Liquidations are triggered via the liquidate function.
+When a user borrows, the contract borrows from the vault on the user account after broker whitelisting. During repayments, interest is retained by the broker and principal is sent back to the vault under the user account. Liquidations are executed through liquidate.
 
-##### Appendix: Dynamic loans
+Appendix: Dynamic loans
+Dynamic loans denominate debt in shares at the current getRate value. Since getRate increases over time, the same share debt requires higher repayment later.
 
-Dynamic loans apply a variable rate to the position. Debt is denominated in shares at the current getRate value, which increases over time — requiring higher repayments to cover the same borrowed shares.
+Rate accrual is handled in RateCalculator. Bot updates ratePerSecond through setRatePerSecond, and getRate compounds from that value. Repayments always clear accrued interest before principal.
 
-Rate accrual is handled in RateCalculator. The Bot sets a rate per second via setRatePerSecond; getRate grows based on this. During repayments, interest is always cleared before the principal.
+Privileged functions:
+onMoolahLiquidate
+refinanceMaturedFixedPositions
+setMarketId
 
-##### Privileged functions
-
-- onMoolahLiquidate
-- refinanceMaturedFixedPositions
-- setMarketId
-
-##### Core invariants
-
-INV-1: Sum of loan principals must reflect the total amount borrowed from Moolah.
-INV-2: During repayments, interest is always repaid before the principal.
-INV-3: Each loan position must be at least minLoan value.
-
----
+Core invariants:
+INV-1: Sum of loan principals reflects total amount borrowed from Moolah.
+INV-2: Repayments always allocate value to interest before principal.
+INV-3: Every loan position remains at or above minLoan.

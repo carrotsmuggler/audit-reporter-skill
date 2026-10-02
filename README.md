@@ -46,13 +46,11 @@ After that single setup exchange, it runs to completion without further prompts.
 
 Mark candidate findings directly in source files before running the skill:
 
-```solidity
-// @issue reentrancy possible — external call before state update
-function withdraw(uint256 amount) external {
-    token.transfer(msg.sender, amount); // @audit check ordering
-    balances[msg.sender] -= amount;
-}
-```
+    // @issue reentrancy possible - external call before state update
+    function withdraw(uint256 amount) external {
+        token.transfer(msg.sender, amount); // @audit check ordering
+        balances[msg.sender] -= amount;
+    }
 
 - `@issue` — flags a highly likely vulnerability
 - `@audit` — flags an area of concern needing investigation
@@ -69,7 +67,7 @@ examples/contract-description.md — example output for description mode
 
 ## Report format
 
-Reports use a strict plain-text format so they paste cleanly into Google Docs. No inline backticks, bold, italics, or bullet lists in the body — only bold field labels and code blocks.
+Reports keep non-code content in plain text so they paste cleanly into Google Docs. Markdown is allowed only for code snippets (fenced code blocks). Outside snippets, do not use backticks or other markdown styling.
 
 Four required fields: **Title**, **Severity**, **Description**, **Recommended Mitigation**.
 

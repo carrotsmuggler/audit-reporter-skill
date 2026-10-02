@@ -1,0 +1,30 @@
+!_TAG_FILE_FORMAT	2	/extended format; --format=1 will not append ;" to lines/
+!_TAG_FILE_SORTED	1	/0=unsorted, 1=sorted, 2=foldcase/
+!_TAG_OUTPUT_EXCMD	mixed	/number, pattern, mixed, or combineV2/
+!_TAG_OUTPUT_FILESEP	slash	/slash or backslash/
+!_TAG_OUTPUT_MODE	u-ctags	/u-ctags or e-ctags/
+!_TAG_PATTERN_LENGTH_LIMIT	96	/0 for no limit/
+!_TAG_PROC_CWD	/home/aranya/carrot/audit_skills/audit-reporter/	//
+!_TAG_PROGRAM_AUTHOR	Universal Ctags Team	//
+!_TAG_PROGRAM_NAME	Universal Ctags	/Derived from Exuberant Ctags/
+!_TAG_PROGRAM_URL	https://ctags.io/	/official site/
+!_TAG_PROGRAM_VERSION	5.9.0	//
+CLAUDE.md	CLAUDE.md	/^# CLAUDE.md$/;"	c
+Contract description format	CLAUDE.md	/^## Contract description format$/;"	s	chapter:CLAUDE.md
+Default Report Template	report-templates/default.md	/^# Default Report Template$/;"	c
+Example	report-templates/default.md	/^## Example$/;"	s	chapter:Default Report Template
+Extending	README.md	/^## Extending$/;"	s	chapter:audit-reporter
+Extending the skill	CLAUDE.md	/^## Extending the skill$/;"	s	chapter:CLAUDE.md
+How the skill works	CLAUDE.md	/^## How the skill works$/;"	s	chapter:CLAUDE.md
+Inline tagging	README.md	/^## Inline tagging$/;"	s	chapter:audit-reporter
+Post processing	report-templates/default.md	/^## Post processing$/;"	s	chapter:Default Report Template
+Report Templates	SKILL.md	/^## Report Templates$/;"	s
+Report format	README.md	/^## Report format$/;"	s	chapter:audit-reporter
+Report template format	CLAUDE.md	/^## Report template format$/;"	s	chapter:CLAUDE.md
+Repository layout	CLAUDE.md	/^## Repository layout$/;"	s	chapter:CLAUDE.md
+Repository layout	README.md	/^## Repository layout$/;"	s	chapter:audit-reporter
+Usage	README.md	/^## Usage$/;"	s	chapter:audit-reporter
+What it does	README.md	/^## What it does$/;"	s	chapter:audit-reporter
+What it does not do	README.md	/^## What it does not do$/;"	s	chapter:audit-reporter
+What this repo is	CLAUDE.md	/^## What this repo is$/;"	s	chapter:CLAUDE.md
+audit-reporter	README.md	/^# audit-reporter$/;"	c

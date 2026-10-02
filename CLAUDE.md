@@ -31,13 +31,14 @@ Progress is tracked in `<output-dir>/todo.md`, which is created at the start and
 
 ## Report template format
 
-Reports in `report-templates/default.md` follow a strict plain-text format: only bold field labels and code blocks are allowed — no inline backticks, bold, italics, or bullet lists in the body. This is intentional so reports paste cleanly into Google Docs.
+Reports in `report-templates/default.md` keep non-code content in plain text. Markdown is allowed only for code snippets (fenced code blocks). Outside snippets, do not use inline backticks, bold/italics markers, markdown headings, or bullet lists. This is intentional so reports paste cleanly into Google Docs.
 
 The four required fields are: **Title**, **Severity**, **Description**, **Recommended Mitigation**.
 
 ## Contract description format
 
 Descriptions in `examples/contract-description.md` use a fixed structure per contract:
+
 - **Summary** — flowing prose only, no "Key operations:" label
 - **Appendix** — optional, prose-first, max 4 lines per function
 - **Privileged functions** — bullet list
